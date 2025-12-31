@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Para Ti 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at bottom,#0b1d3a,#02010a);
+  color:white;
+  overflow:hidden;
+}
+
+/* ⭐ ESTRELLAS */
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.stars::after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  box-shadow:
+    100px 200px white,
+    300px 100px white,
+    600px 400px white,
+    800px 250px white,
+    1200px 150px white,
+    500px 600px white,
+    900px 500px white,
+    1100px 300px white,
+    200px 500px white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+
+/* 💖 CORAZONES CAYENDO */
+.hearts span{
+  position:fixed;
+  top:-10%;
+  font-size:18px;
+  color:#ff7aa2;
+  animation:fall 8s linear infinite;
+  opacity:.8;
+  text-shadow:0 0 8px rgba(255,120,170,.8);
+}
+
+.hearts span:nth-child(1){left:10%; animation-delay:0s;}
+.hearts span:nth-child(2){left:30%; animation-delay:2s;}
+.hearts span:nth-child(3){left:50%; animation-delay:4s;}
+.hearts span:nth-child(4){left:70%; animation-delay:1s;}
+.hearts span:nth-child(5){left:90%; animation-delay:3s;}
+
+@keyframes fall{
+  from{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translateY(120vh) scale(1.4);
+    opacity:0;
+  }
+}
+
+.stage{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+.title{
+  font-weight:500;
+  letter-spacing:1px;
+  opacity:.9;
+  text-align:center;
+  text-shadow:0 0 12px rgba(255,255,255,.6);
+}
+
+/* 🎬 TARJETA VERTICAL (TIKTOK) */
+.card{
+  position:relative;
+  width:100%;
+  aspect-ratio:9/16;
+  border-radius:22px;
+  overflow:hidden;
+  background:black;
+  box-shadow:0 0 40px rgba(120,170,255,.35);
+}
+
+video{
+  width:100%;
+  height:100%;
+  object-fit:cover; /* CLAVE PARA VIDEOS VERTICALES */
+  cursor:pointer;
+}
+
+/* ▶ PLAY */
+.play{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:64px;
+  background:rgba(0,0,0,.35);
+  cursor:pointer;
+  transition:.25s;
+}
+.play:hover{background:rgba(0,0,0,.5)}
+
+/* ⏸ PAUSA */
+.pause-indicator{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:64px;
+  background:rgba(0,0,0,.4);
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+}
+.pause-indicator.show{opacity:1}
+
+/* 🚀 BOTÓN */
+.btn{
+  padding:14px 30px;
+  font-size:15px;
+  font-weight:600;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,#ff7aa2,#7a5cff);
+  box-shadow:0 0 25px rgba(255,120,170,.6);
+  transition:.25s;
+}
+.btn:hover{
+  transform:translateY(-2px) scale(1.04);
+  box-shadow:0 0 40px rgba(255,150,200,.9);
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="hearts">
+  <span>💖</span>
+  <span>💙</span>
+  <span>💜</span>
+  <span>💗</span>
+  <span>💘</span>
+</div>
+
+<div class="stage">
+  <div class="title">EL AMOR DE MI VIDA💫</div>
+
+  <div class="card">
+    <video id="video" src="gatopau.mp4"></video>
+    <div class="play" id="playBtn">▶</div>
+    <div class="pause-indicator" id="pauseIcon">⏸</div>
+  </div>
+
+  <button class="btn" id="restartBtn">REINICIAR💙</button>
+</div>
+
+<script>
+const video = document.getElementById("video");
+const playBtn = document.getElementById("playBtn");
+const pauseIcon = document.getElementById("pauseIcon");
+const restartBtn = document.getElementById("restartBtn");
+
+playBtn.onclick = () => {
+  playBtn.style.display="none";
+  video.play();
+};
+
+video.onclick = () => {
+  if(video.paused){
+    video.play();
+    pauseIcon.classList.remove("show");
+  }else{
+    video.pause();
+    pauseIcon.classList.add("show");
+  }
+};
+
+restartBtn.onclick = () => {
+  video.pause();
+  video.currentTime = 0;
+  pauseIcon.classList.remove("show");
+  playBtn.style.display="flex";
+};
+</script>
+
+</body>
+</html>
